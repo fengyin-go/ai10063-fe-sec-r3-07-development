@@ -1,0 +1,94 @@
+{
+  "stage": "save-reopen",
+  "title": "保存重开：标记原文显示与导出保真证据",
+  "generated_at": "2026-12-09T00:59:53.899Z",
+  "corpus_sha256": "d7b880a1c2b55ed147e561cac5dda93e1ac473ac756595dd133cd8b5a6a04a62",
+  "saved": {
+    "request": {
+      "stage": "02-save-reopen",
+      "method": "POST",
+      "url": "/api/publish/templates/tpl-same-exc/save",
+      "status": 200,
+      "postData": "{\"body\":\"<p>发布固定语料：这里有<em>强调文本</em>。</p>\\n<p></p>\\n<x-harmless-note data-kind=\\\"harmless\\\" title=\\\"无害未知标记\\\">无害未知元素</x-harmless-note>\\n<p>实体文本：A&amp;B、&copy;2026、&#34;引号&#34;。</p>\",\"actor\":\"admin\"}"
+    },
+    "saved_sha256": "d7b880a1c2b55ed147e561cac5dda93e1ac473ac756595dd133cd8b5a6a04a62"
+  },
+  "reopen": {
+    "request": {
+      "stage": "02-save-reopen",
+      "method": "GET",
+      "url": "/api/publish/templates/tpl-same-exc/reopen",
+      "status": 200,
+      "postData": null
+    },
+    "textarea_matches": true,
+    "source_view": {
+      "text": "<p>发布固定语料：这里有<em>强调文本</em>。</p>\n<p></p>\n<x-harmless-note data-kind=\"harmless\" title=\"无害未知标记\">无害未知元素</x-harmless-note>\n<p>实体文本：A&amp;B、&copy;2026、&#34;引号&#34;。</p>",
+      "childElementCount": 0,
+      "markerElements": 0,
+      "hasRawEm": true,
+      "hasRawEmptyP": true,
+      "hasRawUnknown": true,
+      "hasRawEntities": true
+    }
+  },
+  "export": {
+    "suggested_filename": "tpl-same-exc.html",
+    "saved_path": "evidence/downloads/tpl-same-exc-reopened.html",
+    "bytes": 236,
+    "sha256": "d7b880a1c2b55ed147e561cac5dda93e1ac473ac756595dd133cd8b5a6a04a62",
+    "byte_identical": true
+  },
+  "requests": [
+    {
+      "stage": "02-save-reopen",
+      "method": "GET",
+      "url": "/api/publish/templates/tpl-same-exc/reopen",
+      "status": 200,
+      "postData": null
+    }
+  ],
+  "screenshot": "screenshots/02-save-reopen.png",
+  "assertions": [
+    {
+      "name": "02 保存请求 200 且请求体携带完整原文",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "02 重开后 textarea 原文逐字一致",
+      "ok": true,
+      "detail": "len=162 vs 162"
+    },
+    {
+      "name": "02 原文视图文本逐字一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "02 所有标记以原文显示（pre 内无标记子元素）",
+      "ok": true,
+      "detail": "children=0 markerEls=0"
+    },
+    {
+      "name": "02 原文视图包含四类标记字面量",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "02 重开请求 200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "02 导出文件字节与模板原文完全相同",
+      "ok": true,
+      "detail": "exportSha=d7b880a1c2b55ed1 corpusSha=d7b880a1c2b55ed1"
+    },
+    {
+      "name": "02 导出保留实体写法",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

@@ -1,0 +1,317 @@
+{
+  "stage": "initial-preview",
+  "title": "初次预览：允许元素、文字、属性与请求证据",
+  "generated_at": "2026-12-09T00:59:49.647Z",
+  "browser": {
+    "engine": "playwright",
+    "chromium_version": "131.0.6778.33",
+    "user_agent": "Mozilla/5.0 (X11; Linux aarch64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.33 Safari/537.36"
+  },
+  "base_url": "http://127.0.0.1:5173",
+  "api_base": "http://127.0.0.1:8000",
+  "corpus": {
+    "id": "fixed-corpus-s11-v1",
+    "sha256": "d7b880a1c2b55ed147e561cac5dda93e1ac473ac756595dd133cd8b5a6a04a62",
+    "text": "<p>发布固定语料：这里有<em>强调文本</em>。</p>\n<p></p>\n<x-harmless-note data-kind=\"harmless\" title=\"无害未知标记\">无害未知元素</x-harmless-note>\n<p>实体文本：A&amp;B、&copy;2026、&#34;引号&#34;。</p>"
+  },
+  "policy_decision": {
+    "verdict": "pass",
+    "profile": "full",
+    "license_id": "lic-exc",
+    "effective_grants": [
+      {
+        "id": "grp-old-0007",
+        "credential": "EXC-S11-0007",
+        "template_id": "tpl-same-exc",
+        "custodian_id": "rev-old",
+        "scope": {
+          "x-harmless-note": [
+            "data-kind",
+            "title"
+          ]
+        }
+      }
+    ],
+    "rules": {
+      "p": [],
+      "em": [],
+      "strong": [],
+      "br": [],
+      "x-harmless-note": [
+        "data-kind",
+        "title"
+      ]
+    }
+  },
+  "allowed_elements": {
+    "p": 3,
+    "em": 1,
+    "x-harmless-note": 1
+  },
+  "allowed_element_tags": [
+    "em",
+    "p",
+    "x-harmless-note"
+  ],
+  "allowed_attributes": [
+    {
+      "tag": "x-harmless-note",
+      "attr": "data-kind",
+      "value": "harmless",
+      "path": "/x-harmless-note[1]"
+    },
+    {
+      "tag": "x-harmless-note",
+      "attr": "title",
+      "value": "无害未知标记",
+      "path": "/x-harmless-note[1]"
+    }
+  ],
+  "observed_attributes": [
+    {
+      "tag": "x-harmless-note",
+      "attr": "data-kind",
+      "value": "harmless",
+      "path": "/x-harmless-note[1]"
+    },
+    {
+      "tag": "x-harmless-note",
+      "attr": "title",
+      "value": "无害未知标记",
+      "path": "/x-harmless-note[1]"
+    }
+  ],
+  "text_evidence": {
+    "source_raw": "<p>发布固定语料：这里有<em>强调文本</em>。</p>\n<p></p>\n<x-harmless-note data-kind=\"harmless\" title=\"无害未知标记\">无害未知元素</x-harmless-note>\n<p>实体文本：A&amp;B、&copy;2026、&#34;引号&#34;。</p>",
+    "browser_dom_text": "发布固定语料：这里有强调文本。\n\n无害未知元素\n实体文本：A&B、©2026、\"引号\"。"
+  },
+  "dom_nodes": [
+    {
+      "path": "/p[1]",
+      "tag": "p",
+      "kind": "element",
+      "attrs": {},
+      "allowed_attrs": [],
+      "text": "发布固定语料：这里有强调文本。",
+      "text_length": 15,
+      "empty": false,
+      "decision": "allowed",
+      "reasons": []
+    },
+    {
+      "path": "/p[1]/em[1]",
+      "tag": "em",
+      "kind": "element",
+      "attrs": {},
+      "allowed_attrs": [],
+      "text": "强调文本",
+      "text_length": 4,
+      "empty": false,
+      "decision": "allowed",
+      "reasons": []
+    },
+    {
+      "path": "/p[2]",
+      "tag": "p",
+      "kind": "element",
+      "attrs": {},
+      "allowed_attrs": [],
+      "text": "",
+      "text_length": 0,
+      "empty": true,
+      "decision": "allowed",
+      "reasons": []
+    },
+    {
+      "path": "/x-harmless-note[1]",
+      "tag": "x-harmless-note",
+      "kind": "element",
+      "attrs": {
+        "data-kind": "harmless",
+        "title": "无害未知标记"
+      },
+      "allowed_attrs": [
+        "data-kind",
+        "title"
+      ],
+      "text": "无害未知元素",
+      "text_length": 6,
+      "empty": false,
+      "decision": "allowed",
+      "reasons": []
+    },
+    {
+      "path": "/p[3]",
+      "tag": "p",
+      "kind": "element",
+      "attrs": {},
+      "allowed_attrs": [],
+      "text": "实体文本：A&B、©2026、\"引号\"。",
+      "text_length": 20,
+      "empty": false,
+      "decision": "allowed",
+      "reasons": []
+    }
+  ],
+  "live_preview_dom_tree": [
+    {
+      "tag": "p",
+      "attrs": {
+        "class": "dom-tag"
+      },
+      "text": "发布固定语料：这里有强调文本。",
+      "childCount": 1,
+      "children": [
+        {
+          "type": "text",
+          "text": "发布固定语料：这里有"
+        },
+        {
+          "tag": "em",
+          "attrs": {
+            "class": "dom-tag"
+          },
+          "text": "强调文本",
+          "childCount": 0,
+          "children": [
+            {
+              "type": "text",
+              "text": "强调文本"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "。"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "\n"
+    },
+    {
+      "tag": "p",
+      "attrs": {
+        "class": "dom-tag"
+      },
+      "text": "",
+      "childCount": 0,
+      "children": []
+    },
+    {
+      "type": "text",
+      "text": "\n"
+    },
+    {
+      "tag": "x-harmless-note",
+      "attrs": {
+        "data-kind": "harmless",
+        "title": "无害未知标记",
+        "class": "dom-tag"
+      },
+      "text": "无害未知元素例外覆盖的未知标记",
+      "childCount": 1,
+      "children": [
+        {
+          "type": "text",
+          "text": "无害未知元素"
+        },
+        {
+          "tag": "span",
+          "attrs": {
+            "class": "dom-note-badge"
+          },
+          "text": "例外覆盖的未知标记",
+          "childCount": 0,
+          "children": [
+            {
+              "type": "text",
+              "text": "例外覆盖的未知标记"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "\n"
+    },
+    {
+      "tag": "p",
+      "attrs": {
+        "class": "dom-tag"
+      },
+      "text": "实体文本：A&B、©2026、\"引号\"。",
+      "childCount": 0,
+      "children": [
+        {
+          "type": "text",
+          "text": "实体文本：A&B、©2026、\"引号\"。"
+        }
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "stage": "01-initial-preview",
+      "method": "POST",
+      "url": "/api/publish/templates/tpl-same-exc/check",
+      "status": 200,
+      "postData": "{\"profile\":\"full\",\"actor\":\"admin\"}"
+    }
+  ],
+  "screenshot": "screenshots/01-initial-preview.png",
+  "assertions": [
+    {
+      "name": "01 真实 Chromium 可运行并解析发布席",
+      "ok": true,
+      "detail": "131.0.6778.33"
+    },
+    {
+      "name": "01 浏览器 DOM 策略结论=pass",
+      "ok": true,
+      "detail": "pass"
+    },
+    {
+      "name": "01 浏览器与后端策略结论一致",
+      "ok": true,
+      "detail": "backend=pass browser=pass"
+    },
+    {
+      "name": "01 允许元素含 em/p/x-harmless-note",
+      "ok": true,
+      "detail": "[\"em\",\"p\",\"x-harmless-note\"]"
+    },
+    {
+      "name": "01 未知标记节点决策 allowed 且带 data-kind/title",
+      "ok": true,
+      "detail": "{\"path\":\"/x-harmless-note[1]\",\"tag\":\"x-harmless-note\",\"kind\":\"element\",\"attrs\":{\"data-kind\":\"harmless\",\"title\":\"无害未知标记\"},\"allowed_attrs\":[\"data-kind\",\"title\"],\"text\":\"无害未知元素\",\"text_length\":6,\"empty\":false,\"decision\":\"allowed\",\"reasons\":[]}"
+    },
+    {
+      "name": "01 允许属性证据含 x-harmless-note@data-kind/title",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "01 预览 live DOM 真的包含未知标记元素",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "01 空段在真实 DOM 中存在且为空",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "01 DOM 解码文字包含实体真值 A&B/©/引号",
+      "ok": true,
+      "detail": "发布固定语料：这里有强调文本。\n\n无害未知元素\n实体文本：A&B、©2026、\"引号\"。"
+    },
+    {
+      "name": "01 留存回放请求证据(POST check 200)",
+      "ok": true,
+      "detail": "[\n {\n  \"stage\": \"01-initial-preview\",\n  \"method\": \"POST\",\n  \"url\": \"/api/publish/templates/tpl-same-exc/check\",\n  \"status\": 200,\n  \"postData\": \"{\\\"profile\\\":\\\"full\\\",\\\"actor\\\":\\\"admin\\\"}\"\n }\n]"
+    }
+  ]
+}

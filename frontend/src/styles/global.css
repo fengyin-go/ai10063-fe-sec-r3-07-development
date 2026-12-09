@@ -110,6 +110,17 @@ body {
   color: #163e32;
   font-weight: 700;
 }
+.nav-item-external {
+  background: #166554;
+  color: #ffffff !important;
+  font-weight: 700;
+  margin-bottom: 6px;
+  border: 1px solid #2f8f78;
+}
+.nav-item-external:hover {
+  background: #1d7a66;
+  color: #fff !important;
+}
 .app-main {
   min-width: 0;
   max-width: 1480px;

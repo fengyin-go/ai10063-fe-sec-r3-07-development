@@ -1,0 +1,251 @@
+{
+  "generated_at": "2026-12-09T01:00:07.849Z",
+  "scenario": "S11-template-publish-per-document-exception",
+  "base_url": "http://127.0.0.1:5173",
+  "api_base": "http://127.0.0.1:8000",
+  "chromium_version": "131.0.6778.33",
+  "totals": {
+    "assertions": 42,
+    "passed": 42,
+    "failed": 0
+  },
+  "bundles": [
+    {
+      "file": "01-initial-preview.json",
+      "exists": true,
+      "bytes": 8299
+    },
+    {
+      "file": "02-save-reopen.json",
+      "exists": true,
+      "bytes": 2968
+    },
+    {
+      "file": "03-rule-degradation.json",
+      "exists": true,
+      "bytes": 5949
+    },
+    {
+      "file": "conflict-flow.json",
+      "exists": true,
+      "bytes": 22146
+    },
+    {
+      "file": "samples-reusable.json",
+      "exists": true,
+      "bytes": 7756
+    }
+  ],
+  "assertions": [
+    {
+      "name": "01 真实 Chromium 可运行并解析发布席",
+      "ok": true,
+      "detail": "131.0.6778.33"
+    },
+    {
+      "name": "01 浏览器 DOM 策略结论=pass",
+      "ok": true,
+      "detail": "pass"
+    },
+    {
+      "name": "01 浏览器与后端策略结论一致",
+      "ok": true,
+      "detail": "backend=pass browser=pass"
+    },
+    {
+      "name": "01 允许元素含 em/p/x-harmless-note",
+      "ok": true,
+      "detail": "[\"em\",\"p\",\"x-harmless-note\"]"
+    },
+    {
+      "name": "01 未知标记节点决策 allowed 且带 data-kind/title",
+      "ok": true,
+      "detail": "{\"path\":\"/x-harmless-note[1]\",\"tag\":\"x-harmless-note\",\"kind\":\"element\",\"attrs\":{\"data-kind\":\"harmless\",\"title\":\"无害未知标记\"},\"allowed_attrs\":[\"data-kind\",\"title\"],\"text\":\"无害未知元素\",\"text_length\":6,\"empty\":false,\"decision\":\"allowed\",\"reasons\":[]}"
+    },
+    {
+      "name": "01 允许属性证据含 x-harmless-note@data-kind/title",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "01 预览 live DOM 真的包含未知标记元素",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "01 空段在真实 DOM 中存在且为空",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "01 DOM 解码文字包含实体真值 A&B/©/引号",
+      "ok": true,
+      "detail": "发布固定语料：这里有强调文本。\n\n无害未知元素\n实体文本：A&B、©2026、\"引号\"。"
+    },
+    {
+      "name": "01 留存回放请求证据(POST check 200)",
+      "ok": true,
+      "detail": "[\n {\n  \"stage\": \"01-initial-preview\",\n  \"method\": \"POST\",\n  \"url\": \"/api/publish/templates/tpl-same-exc/check\",\n  \"status\": 200,\n  \"postData\": \"{\\\"profile\\\":\\\"full\\\",\\\"actor\\\":\\\"admin\\\"}\"\n }\n]"
+    },
+    {
+      "name": "02 保存请求 200 且请求体携带完整原文",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "02 重开后 textarea 原文逐字一致",
+      "ok": true,
+      "detail": "len=162 vs 162"
+    },
+    {
+      "name": "02 原文视图文本逐字一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "02 所有标记以原文显示（pre 内无标记子元素）",
+      "ok": true,
+      "detail": "children=0 markerEls=0"
+    },
+    {
+      "name": "02 原文视图包含四类标记字面量",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "02 重开请求 200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "02 导出文件字节与模板原文完全相同",
+      "ok": true,
+      "detail": "exportSha=d7b880a1c2b55ed1 corpusSha=d7b880a1c2b55ed1"
+    },
+    {
+      "name": "02 导出保留实体写法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "03 规则降级后浏览器 DOM 策略=blocked",
+      "ok": true,
+      "detail": "blocked"
+    },
+    {
+      "name": "03 降级后生效凭据为空（例外停用）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "03 降级拦截 x-harmless-note 且原因 tag_not_allowed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "03 降级允许元素仅剩基础标签 em/p",
+      "ok": true,
+      "detail": "[\"em\",\"p\"]"
+    },
+    {
+      "name": "03 降级 live 预览 DOM 不含未知标记元素",
+      "ok": true,
+      "detail": "[\"p\",\"em\",\"p\",\"p\"]"
+    },
+    {
+      "name": "03 降级 live 预览仍保留强调元素",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "03 留存降级回放请求证据",
+      "ok": true,
+      "detail": "[{\"stage\":\"03-rule-degradation\",\"method\":\"POST\",\"url\":\"/api/publish/templates/tpl-same-exc/check\",\"status\":200,\"postData\":\"{\\\"profile\\\":\\\"base_only\\\",\\\"actor\\\":\\\"admin\\\"}\"}]"
+    },
+    {
+      "name": "CF1 旧审核人权限已撤销",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CF1 旧例外凭据连带 suspended",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CF2 撤销后候选回放 blocked",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CF2 页面策略面板显示 blocked",
+      "ok": true,
+      "detail": "blocked"
+    },
+    {
+      "name": "CF3 生成 exception_independent 部分发布",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CF3 剩余记录归属新审核人林澈且 open",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CF3 可复用基础样本三个",
+      "ok": true,
+      "detail": "[\"smp-em-01\",\"smp-empty-p-02\",\"smp-entity-04\"]"
+    },
+    {
+      "name": "CF4 候选冻结且快照锁定（此前 partial_approved）",
+      "ok": true,
+      "detail": "{\"state\":\"frozen\",\"state_before\":\"partial_approved\",\"sha_locked\":true}"
+    },
+    {
+      "name": "CF5 新审核人重发的凭据 active 且覆盖未知标记",
+      "ok": true,
+      "detail": "[{\"id\":\"grp-new-0010\",\"credential\":\"EXC-S11-0010\",\"scope\":{\"x-harmless-note\":[\"data-kind\",\"title\"]}}]"
+    },
+    {
+      "name": "CF6 解除冻结回到 partial_approved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CF7 全量批准（当前许可覆盖全部元素）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CF8 候选 published 并生成新 release",
+      "ok": true,
+      "detail": "{\"state\":\"published\",\"release_id\":\"rel-new-003\",\"remaining\":[{\"id\":\"rem-exc-1\",\"status\":\"resolved\"}],\"releases\":[{\"id\":\"rel-old-success\",\"kind\":\"full\",\"availability\":\"available\"},{\"id\":\"rel-partial-002\",\"kind\":\"partial\",\"availability\":\"available\"},{\"id\":\"rel-new-003\",\"kind\":\"full\",\"availability\":\"available\"}]}"
+    },
+    {
+      "name": "CF8 剩余记录全部闭合",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CF8 旧成功版 rel-old-success 仍 available",
+      "ok": true,
+      "detail": "[{\"id\":\"rel-old-success\",\"kind\":\"full\",\"availability\":\"available\"},{\"id\":\"rel-partial-002\",\"kind\":\"partial\",\"availability\":\"available\"},{\"id\":\"rel-new-003\",\"kind\":\"full\",\"availability\":\"available\"}]"
+    },
+    {
+      "name": "CF9 旧成功版导出字节等于固定语料（旧成功版继续可用）",
+      "ok": true,
+      "detail": "sha=d7b880a1c2b55ed1"
+    },
+    {
+      "name": "CF9 旧版本回滚生成新候选且旧版本仍 available",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CF10 浏览器页面无未捕获 pageerror",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

@@ -1,0 +1,243 @@
+{
+  "stage": "rule-degradation",
+  "title": "规则降级：真实浏览器 DOM 策略回归拦截证据",
+  "generated_at": "2026-12-09T00:59:55.311Z",
+  "profile": "base_only",
+  "policy_decision": {
+    "verdict": "blocked",
+    "rules": {
+      "p": [],
+      "em": [],
+      "strong": [],
+      "br": []
+    },
+    "effective_grants": []
+  },
+  "allowed_elements": {
+    "p": 3,
+    "em": 1
+  },
+  "allowed_element_tags": [
+    "em",
+    "p"
+  ],
+  "allowed_attributes": [],
+  "blocked_elements": [
+    {
+      "tag": "x-harmless-note",
+      "path": "/x-harmless-note[1]",
+      "reasons": [
+        "tag_not_allowed"
+      ]
+    }
+  ],
+  "violations": [
+    {
+      "code": "tag_not_allowed",
+      "path": "/x-harmless-note[1]",
+      "tag": "x-harmless-note",
+      "message": "元素 <x-harmless-note> 未被当前许可（lic-exc / base_only）覆盖"
+    },
+    {
+      "code": "attribute_on_blocked_element",
+      "path": "/x-harmless-note[1]",
+      "tag": "x-harmless-note",
+      "attr": "data-kind",
+      "message": "属性 x-harmless-note@data-kind 不在当前许可的属性白名单内"
+    },
+    {
+      "code": "attribute_on_blocked_element",
+      "path": "/x-harmless-note[1]",
+      "tag": "x-harmless-note",
+      "attr": "title",
+      "message": "属性 x-harmless-note@title 不在当前许可的属性白名单内"
+    }
+  ],
+  "dom_nodes": [
+    {
+      "path": "/p[1]",
+      "tag": "p",
+      "kind": "element",
+      "attrs": {},
+      "allowed_attrs": [],
+      "text": "发布固定语料：这里有强调文本。",
+      "text_length": 15,
+      "empty": false,
+      "decision": "allowed",
+      "reasons": []
+    },
+    {
+      "path": "/p[1]/em[1]",
+      "tag": "em",
+      "kind": "element",
+      "attrs": {},
+      "allowed_attrs": [],
+      "text": "强调文本",
+      "text_length": 4,
+      "empty": false,
+      "decision": "allowed",
+      "reasons": []
+    },
+    {
+      "path": "/p[2]",
+      "tag": "p",
+      "kind": "element",
+      "attrs": {},
+      "allowed_attrs": [],
+      "text": "",
+      "text_length": 0,
+      "empty": true,
+      "decision": "allowed",
+      "reasons": []
+    },
+    {
+      "path": "/x-harmless-note[1]",
+      "tag": "x-harmless-note",
+      "kind": "element",
+      "attrs": {
+        "data-kind": "harmless",
+        "title": "无害未知标记"
+      },
+      "allowed_attrs": [],
+      "text": "无害未知元素",
+      "text_length": 6,
+      "empty": false,
+      "decision": "blocked",
+      "reasons": [
+        "tag_not_allowed"
+      ]
+    },
+    {
+      "path": "/p[3]",
+      "tag": "p",
+      "kind": "element",
+      "attrs": {},
+      "allowed_attrs": [],
+      "text": "实体文本：A&B、©2026、\"引号\"。",
+      "text_length": 20,
+      "empty": false,
+      "decision": "allowed",
+      "reasons": []
+    }
+  ],
+  "live_preview_dom_tree": [
+    {
+      "tag": "p",
+      "attrs": {
+        "class": "dom-tag"
+      },
+      "text": "发布固定语料：这里有强调文本。",
+      "childCount": 1,
+      "children": [
+        {
+          "type": "text",
+          "text": "发布固定语料：这里有"
+        },
+        {
+          "tag": "em",
+          "attrs": {
+            "class": "dom-tag"
+          },
+          "text": "强调文本",
+          "childCount": 0,
+          "children": [
+            {
+              "type": "text",
+              "text": "强调文本"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "。"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "\n"
+    },
+    {
+      "tag": "p",
+      "attrs": {
+        "class": "dom-tag"
+      },
+      "text": "",
+      "childCount": 0,
+      "children": []
+    },
+    {
+      "type": "text",
+      "text": "\n"
+    },
+    {
+      "type": "text",
+      "text": "\n"
+    },
+    {
+      "tag": "p",
+      "attrs": {
+        "class": "dom-tag"
+      },
+      "text": "实体文本：A&B、©2026、\"引号\"。",
+      "childCount": 0,
+      "children": [
+        {
+          "type": "text",
+          "text": "实体文本：A&B、©2026、\"引号\"。"
+        }
+      ]
+    }
+  ],
+  "text_evidence": {
+    "source_raw": "<p>发布固定语料：这里有<em>强调文本</em>。</p>\n<p></p>\n<x-harmless-note data-kind=\"harmless\" title=\"无害未知标记\">无害未知元素</x-harmless-note>\n<p>实体文本：A&amp;B、&copy;2026、&#34;引号&#34;。</p>",
+    "browser_dom_text": "发布固定语料：这里有强调文本。\n\n无害未知元素\n实体文本：A&B、©2026、\"引号\"。"
+  },
+  "requests": [
+    {
+      "stage": "03-rule-degradation",
+      "method": "POST",
+      "url": "/api/publish/templates/tpl-same-exc/check",
+      "status": 200,
+      "postData": "{\"profile\":\"base_only\",\"actor\":\"admin\"}"
+    }
+  ],
+  "screenshot": "screenshots/03-rule-degradation.png",
+  "assertions": [
+    {
+      "name": "03 规则降级后浏览器 DOM 策略=blocked",
+      "ok": true,
+      "detail": "blocked"
+    },
+    {
+      "name": "03 降级后生效凭据为空（例外停用）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "03 降级拦截 x-harmless-note 且原因 tag_not_allowed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "03 降级允许元素仅剩基础标签 em/p",
+      "ok": true,
+      "detail": "[\"em\",\"p\"]"
+    },
+    {
+      "name": "03 降级 live 预览 DOM 不含未知标记元素",
+      "ok": true,
+      "detail": "[\"p\",\"em\",\"p\",\"p\"]"
+    },
+    {
+      "name": "03 降级 live 预览仍保留强调元素",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "03 留存降级回放请求证据",
+      "ok": true,
+      "detail": "[{\"stage\":\"03-rule-degradation\",\"method\":\"POST\",\"url\":\"/api/publish/templates/tpl-same-exc/check\",\"status\":200,\"postData\":\"{\\\"profile\\\":\\\"base_only\\\",\\\"actor\\\":\\\"admin\\\"}\"}]"
+    }
+  ]
+}

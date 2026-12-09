@@ -3,6 +3,7 @@
     <aside class="app-side">
       <h1 class="app-title">AI 智能合同审查台</h1>
       <nav class="nav-list">
+        <a class="nav-item nav-item-external" href="/publish/index.html" data-testid="nav-publish-desk">📣 模板发布席（S11）</a>
         <RouterLink v-for="item in navItems" :key="item.path" :to="item.path" class="nav-item">
           {{ item.label }}
         </RouterLink>

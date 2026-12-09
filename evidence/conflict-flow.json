@@ -1,0 +1,799 @@
+{
+  "stage": "conflict-flow",
+  "title": "同文双许可冲突：撤销、继任批准与候选发布的完整流程证据",
+  "generated_at": "2026-12-09T01:00:07.529Z",
+  "browser": {
+    "engine": "playwright-chromium",
+    "version": "131.0.6778.33"
+  },
+  "fixed_corpus_sha256": "d7b880a1c2b55ed147e561cac5dda93e1ac473ac756595dd133cd8b5a6a04a62",
+  "summary": {
+    "reviewers": [
+      {
+        "id": "rev-old",
+        "name": "周敬之",
+        "active": false,
+        "label": "旧审核人 · 例外凭据保管人"
+      },
+      {
+        "id": "rev-new",
+        "name": "林澈",
+        "active": true,
+        "label": "继任审核人 · 例外重发人"
+      },
+      {
+        "id": "admin",
+        "name": "发布管理员",
+        "active": true,
+        "label": "发布席值班员"
+      }
+    ],
+    "grants": [
+      {
+        "id": "grp-old-0007",
+        "credential": "EXC-S11-0007",
+        "status": "suspended",
+        "custodian_id": "rev-old"
+      },
+      {
+        "id": "grp-new-draft",
+        "credential": "EXC-S11-0009-DRAFT",
+        "status": "superseded",
+        "custodian_id": "rev-new"
+      },
+      {
+        "id": "grp-new-0010",
+        "credential": "EXC-S11-0010",
+        "status": "active",
+        "custodian_id": "rev-new"
+      }
+    ],
+    "candidate": {
+      "id": "cand-exc-1",
+      "state": "published",
+      "owner_id": "rev-new",
+      "published_release_id": "rel-new-003",
+      "remaining_records": [
+        {
+          "id": "rem-exc-1",
+          "candidate_id": "cand-exc-1",
+          "template_id": "tpl-same-exc",
+          "element": "x-harmless-note",
+          "attributes": [
+            "data-kind",
+            "title"
+          ],
+          "reason": "exception_credential_switch_pending",
+          "detail": "未知标记依赖单份例外；旧凭据保管人权限撤销后需由继任审核人重发。",
+          "owner_id": "rev-new",
+          "owner_name": "林澈",
+          "task": "重发 EXC-S11-0009 例外凭据并按真实 DOM 回放通过",
+          "status": "resolved",
+          "created_at": "2026-12-09T01:00:00+00:00",
+          "resolved_at": "2026-12-09T01:00:05+00:00",
+          "resolution": "继任凭据 EXC-S11-0010 生效并随 rel-new-003 发布"
+        }
+      ]
+    },
+    "releases": [
+      {
+        "id": "rel-old-success",
+        "version": "v1.2.0",
+        "kind": "full",
+        "scope": "full",
+        "status": "published",
+        "availability": "available",
+        "published_by": "rev-old"
+      },
+      {
+        "id": "rel-partial-002",
+        "version": "v0.9-partial-2",
+        "kind": "partial",
+        "scope": "exception_independent",
+        "status": "published",
+        "availability": "available",
+        "published_by": "admin"
+      },
+      {
+        "id": "rel-new-003",
+        "version": "v1.3.0-3",
+        "kind": "full",
+        "scope": "full",
+        "status": "published",
+        "availability": "available",
+        "published_by": "admin"
+      }
+    ],
+    "reusable_samples": [
+      {
+        "id": "smp-em-01",
+        "name": "强调元素真实 DOM 样本",
+        "license_scope": "base",
+        "reusable": true,
+        "usable_under_current_license": true
+      },
+      {
+        "id": "smp-empty-p-02",
+        "name": "空段落真实 DOM 样本",
+        "license_scope": "base",
+        "reusable": true,
+        "usable_under_current_license": true
+      },
+      {
+        "id": "smp-entity-04",
+        "name": "实体文本真实 DOM 样本",
+        "license_scope": "base",
+        "reusable": true,
+        "usable_under_current_license": true
+      },
+      {
+        "id": "smp-unknown-03",
+        "name": "无害未知标记真实 DOM 样本",
+        "license_scope": "exception",
+        "reusable": true,
+        "usable_under_current_license": true
+      }
+    ]
+  },
+  "steps": [
+    {
+      "step": "revoke-old-reviewer",
+      "at": "2026-12-09T00:59:58.078Z",
+      "requests": [
+        {
+          "stage": "conflict-flow",
+          "method": "POST",
+          "url": "/api/publish/reviewers/rev-old/revoke",
+          "status": 200,
+          "postData": "{\"actor\":\"admin\",\"reason\":\"候选 C-EXC-1 尚待切换，撤销旧审核人权限\"}"
+        },
+        {
+          "stage": "conflict-flow",
+          "method": "GET",
+          "url": "/api/publish/state",
+          "status": 200,
+          "postData": null
+        },
+        {
+          "stage": "conflict-flow",
+          "method": "GET",
+          "url": "/api/publish/evidence",
+          "status": 200,
+          "postData": null
+        },
+        {
+          "stage": "conflict-flow",
+          "method": "POST",
+          "url": "/api/publish/templates/tpl-same-exc/check",
+          "status": 200,
+          "postData": "{\"profile\":\"full\",\"actor\":\"admin\"}"
+        }
+      ],
+      "state_slice": {
+        "rev_old_active": false,
+        "old_grant_status": "suspended"
+      }
+    },
+    {
+      "step": "candidate-check-blocked",
+      "at": "2026-12-09T00:59:59.556Z",
+      "requests": [
+        {
+          "stage": "conflict-flow",
+          "method": "POST",
+          "url": "/api/publish/candidates/cand-exc-1/check",
+          "status": 200,
+          "postData": "{\"profile\":\"full\",\"actor\":\"admin\"}"
+        }
+      ],
+      "state_slice": {
+        "candidate_state": "blocked"
+      }
+    },
+    {
+      "step": "approve-exception-independent-part",
+      "at": "2026-12-09T01:00:00.193Z",
+      "requests": [
+        {
+          "stage": "conflict-flow",
+          "method": "POST",
+          "url": "/api/publish/candidates/cand-exc-1/approve-partial",
+          "status": 200,
+          "postData": "{\"actor\":\"admin\"}"
+        },
+        {
+          "stage": "conflict-flow",
+          "method": "GET",
+          "url": "/api/publish/state",
+          "status": 200,
+          "postData": null
+        },
+        {
+          "stage": "conflict-flow",
+          "method": "GET",
+          "url": "/api/publish/evidence",
+          "status": 200,
+          "postData": null
+        },
+        {
+          "stage": "conflict-flow",
+          "method": "POST",
+          "url": "/api/publish/templates/tpl-same-exc/check",
+          "status": 200,
+          "postData": "{\"profile\":\"full\",\"actor\":\"admin\"}"
+        }
+      ],
+      "state_slice": {
+        "candidate_state": "partial_approved",
+        "partial_release": [
+          {
+            "id": "rel-partial-002",
+            "scope": "exception_independent"
+          }
+        ],
+        "remaining": [
+          {
+            "id": "rem-exc-1",
+            "owner": "rev-new",
+            "owner_name": "林澈",
+            "status": "open",
+            "task": "重发 EXC-S11-0009 例外凭据并按真实 DOM 回放通过"
+          }
+        ],
+        "reusable_base_samples": [
+          "smp-em-01",
+          "smp-empty-p-02",
+          "smp-entity-04"
+        ]
+      }
+    },
+    {
+      "step": "freeze-candidate",
+      "at": "2026-12-09T01:00:01.462Z",
+      "requests": [
+        {
+          "stage": "conflict-flow",
+          "method": "POST",
+          "url": "/api/publish/candidates/cand-exc-1/freeze",
+          "status": 200,
+          "postData": "{\"actor\":\"admin\",\"reason\":\"冻结当前候选，等待撤销/重发冲突确认\"}"
+        },
+        {
+          "stage": "conflict-flow",
+          "method": "GET",
+          "url": "/api/publish/state",
+          "status": 200,
+          "postData": null
+        },
+        {
+          "stage": "conflict-flow",
+          "method": "GET",
+          "url": "/api/publish/evidence",
+          "status": 200,
+          "postData": null
+        },
+        {
+          "stage": "conflict-flow",
+          "method": "POST",
+          "url": "/api/publish/templates/tpl-same-exc/check",
+          "status": 200,
+          "postData": "{\"profile\":\"full\",\"actor\":\"admin\"}"
+        }
+      ],
+      "state_slice": {
+        "state": "frozen",
+        "state_before": "partial_approved",
+        "sha_locked": true
+      }
+    },
+    {
+      "step": "new-reviewer-reissues-exception",
+      "at": "2026-12-09T01:00:03.131Z",
+      "requests": [
+        {
+          "stage": "conflict-flow",
+          "method": "POST",
+          "url": "/api/publish/grants/reissue",
+          "status": 200,
+          "postData": "{\"template_id\":\"tpl-same-exc\",\"reviewer_id\":\"rev-new\",\"actor\":\"rev-new\",\"note\":\"继任审核人林澈重发单份例外凭据\"}"
+        },
+        {
+          "stage": "conflict-flow",
+          "method": "GET",
+          "url": "/api/publish/state",
+          "status": 200,
+          "postData": null
+        },
+        {
+          "stage": "conflict-flow",
+          "method": "GET",
+          "url": "/api/publish/evidence",
+          "status": 200,
+          "postData": null
+        },
+        {
+          "stage": "conflict-flow",
+          "method": "POST",
+          "url": "/api/publish/templates/tpl-same-exc/check",
+          "status": 200,
+          "postData": "{\"profile\":\"full\",\"actor\":\"admin\"}"
+        }
+      ],
+      "state_slice": {
+        "new_grant": [
+          {
+            "id": "grp-new-0010",
+            "credential": "EXC-S11-0010",
+            "scope": {
+              "x-harmless-note": [
+                "data-kind",
+                "title"
+              ]
+            }
+          }
+        ],
+        "candidate_state": "frozen"
+      }
+    },
+    {
+      "step": "resume-candidate",
+      "at": "2026-12-09T01:00:04.632Z",
+      "requests": [
+        {
+          "stage": "conflict-flow",
+          "method": "POST",
+          "url": "/api/publish/candidates/cand-exc-1/resume",
+          "status": 200,
+          "postData": "{\"actor\":\"admin\"}"
+        },
+        {
+          "stage": "conflict-flow",
+          "method": "GET",
+          "url": "/api/publish/state",
+          "status": 200,
+          "postData": null
+        },
+        {
+          "stage": "conflict-flow",
+          "method": "GET",
+          "url": "/api/publish/evidence",
+          "status": 200,
+          "postData": null
+        },
+        {
+          "stage": "conflict-flow",
+          "method": "POST",
+          "url": "/api/publish/templates/tpl-same-exc/check",
+          "status": 200,
+          "postData": "{\"profile\":\"full\",\"actor\":\"admin\"}"
+        }
+      ],
+      "state_slice": {
+        "state": "partial_approved"
+      }
+    },
+    {
+      "step": "approve-full",
+      "at": "2026-12-09T01:00:05.279Z",
+      "requests": [
+        {
+          "stage": "conflict-flow",
+          "method": "POST",
+          "url": "/api/publish/candidates/cand-exc-1/approve",
+          "status": 200,
+          "postData": "{\"actor\":\"admin\"}"
+        },
+        {
+          "stage": "conflict-flow",
+          "method": "GET",
+          "url": "/api/publish/state",
+          "status": 200,
+          "postData": null
+        },
+        {
+          "stage": "conflict-flow",
+          "method": "GET",
+          "url": "/api/publish/evidence",
+          "status": 200,
+          "postData": null
+        },
+        {
+          "stage": "conflict-flow",
+          "method": "POST",
+          "url": "/api/publish/templates/tpl-same-exc/check",
+          "status": 200,
+          "postData": "{\"profile\":\"full\",\"actor\":\"admin\"}"
+        }
+      ],
+      "state_slice": {
+        "state": "approved"
+      }
+    },
+    {
+      "step": "publish-candidate",
+      "at": "2026-12-09T01:00:05.857Z",
+      "requests": [
+        {
+          "stage": "conflict-flow",
+          "method": "POST",
+          "url": "/api/publish/candidates/cand-exc-1/publish",
+          "status": 200,
+          "postData": "{\"actor\":\"admin\"}"
+        },
+        {
+          "stage": "conflict-flow",
+          "method": "GET",
+          "url": "/api/publish/state",
+          "status": 200,
+          "postData": null
+        },
+        {
+          "stage": "conflict-flow",
+          "method": "GET",
+          "url": "/api/publish/evidence",
+          "status": 200,
+          "postData": null
+        },
+        {
+          "stage": "conflict-flow",
+          "method": "POST",
+          "url": "/api/publish/templates/tpl-same-exc/check",
+          "status": 200,
+          "postData": "{\"profile\":\"full\",\"actor\":\"admin\"}"
+        }
+      ],
+      "state_slice": {
+        "state": "published",
+        "release_id": "rel-new-003",
+        "remaining": [
+          {
+            "id": "rem-exc-1",
+            "status": "resolved"
+          }
+        ],
+        "releases": [
+          {
+            "id": "rel-old-success",
+            "kind": "full",
+            "availability": "available"
+          },
+          {
+            "id": "rel-partial-002",
+            "kind": "partial",
+            "availability": "available"
+          },
+          {
+            "id": "rel-new-003",
+            "kind": "full",
+            "availability": "available"
+          }
+        ]
+      }
+    }
+  ],
+  "browser_requests_all": [
+    {
+      "stage": "conflict-flow",
+      "method": "POST",
+      "url": "/api/publish/reviewers/rev-old/revoke",
+      "status": 200,
+      "postData": "{\"actor\":\"admin\",\"reason\":\"候选 C-EXC-1 尚待切换，撤销旧审核人权限\"}"
+    },
+    {
+      "stage": "conflict-flow",
+      "method": "GET",
+      "url": "/api/publish/state",
+      "status": 200,
+      "postData": null
+    },
+    {
+      "stage": "conflict-flow",
+      "method": "GET",
+      "url": "/api/publish/evidence",
+      "status": 200,
+      "postData": null
+    },
+    {
+      "stage": "conflict-flow",
+      "method": "POST",
+      "url": "/api/publish/templates/tpl-same-exc/check",
+      "status": 200,
+      "postData": "{\"profile\":\"full\",\"actor\":\"admin\"}"
+    },
+    {
+      "stage": "conflict-flow",
+      "method": "POST",
+      "url": "/api/publish/candidates/cand-exc-1/check",
+      "status": 200,
+      "postData": "{\"profile\":\"full\",\"actor\":\"admin\"}"
+    },
+    {
+      "stage": "conflict-flow",
+      "method": "POST",
+      "url": "/api/publish/candidates/cand-exc-1/approve-partial",
+      "status": 200,
+      "postData": "{\"actor\":\"admin\"}"
+    },
+    {
+      "stage": "conflict-flow",
+      "method": "GET",
+      "url": "/api/publish/state",
+      "status": 200,
+      "postData": null
+    },
+    {
+      "stage": "conflict-flow",
+      "method": "GET",
+      "url": "/api/publish/evidence",
+      "status": 200,
+      "postData": null
+    },
+    {
+      "stage": "conflict-flow",
+      "method": "POST",
+      "url": "/api/publish/templates/tpl-same-exc/check",
+      "status": 200,
+      "postData": "{\"profile\":\"full\",\"actor\":\"admin\"}"
+    },
+    {
+      "stage": "conflict-flow",
+      "method": "POST",
+      "url": "/api/publish/candidates/cand-exc-1/freeze",
+      "status": 200,
+      "postData": "{\"actor\":\"admin\",\"reason\":\"冻结当前候选，等待撤销/重发冲突确认\"}"
+    },
+    {
+      "stage": "conflict-flow",
+      "method": "GET",
+      "url": "/api/publish/state",
+      "status": 200,
+      "postData": null
+    },
+    {
+      "stage": "conflict-flow",
+      "method": "GET",
+      "url": "/api/publish/evidence",
+      "status": 200,
+      "postData": null
+    },
+    {
+      "stage": "conflict-flow",
+      "method": "POST",
+      "url": "/api/publish/templates/tpl-same-exc/check",
+      "status": 200,
+      "postData": "{\"profile\":\"full\",\"actor\":\"admin\"}"
+    },
+    {
+      "stage": "conflict-flow",
+      "method": "POST",
+      "url": "/api/publish/grants/reissue",
+      "status": 200,
+      "postData": "{\"template_id\":\"tpl-same-exc\",\"reviewer_id\":\"rev-new\",\"actor\":\"rev-new\",\"note\":\"继任审核人林澈重发单份例外凭据\"}"
+    },
+    {
+      "stage": "conflict-flow",
+      "method": "GET",
+      "url": "/api/publish/state",
+      "status": 200,
+      "postData": null
+    },
+    {
+      "stage": "conflict-flow",
+      "method": "GET",
+      "url": "/api/publish/evidence",
+      "status": 200,
+      "postData": null
+    },
+    {
+      "stage": "conflict-flow",
+      "method": "POST",
+      "url": "/api/publish/templates/tpl-same-exc/check",
+      "status": 200,
+      "postData": "{\"profile\":\"full\",\"actor\":\"admin\"}"
+    },
+    {
+      "stage": "conflict-flow",
+      "method": "POST",
+      "url": "/api/publish/candidates/cand-exc-1/resume",
+      "status": 200,
+      "postData": "{\"actor\":\"admin\"}"
+    },
+    {
+      "stage": "conflict-flow",
+      "method": "GET",
+      "url": "/api/publish/state",
+      "status": 200,
+      "postData": null
+    },
+    {
+      "stage": "conflict-flow",
+      "method": "GET",
+      "url": "/api/publish/evidence",
+      "status": 200,
+      "postData": null
+    },
+    {
+      "stage": "conflict-flow",
+      "method": "POST",
+      "url": "/api/publish/templates/tpl-same-exc/check",
+      "status": 200,
+      "postData": "{\"profile\":\"full\",\"actor\":\"admin\"}"
+    },
+    {
+      "stage": "conflict-flow",
+      "method": "POST",
+      "url": "/api/publish/candidates/cand-exc-1/approve",
+      "status": 200,
+      "postData": "{\"actor\":\"admin\"}"
+    },
+    {
+      "stage": "conflict-flow",
+      "method": "GET",
+      "url": "/api/publish/state",
+      "status": 200,
+      "postData": null
+    },
+    {
+      "stage": "conflict-flow",
+      "method": "GET",
+      "url": "/api/publish/evidence",
+      "status": 200,
+      "postData": null
+    },
+    {
+      "stage": "conflict-flow",
+      "method": "POST",
+      "url": "/api/publish/templates/tpl-same-exc/check",
+      "status": 200,
+      "postData": "{\"profile\":\"full\",\"actor\":\"admin\"}"
+    },
+    {
+      "stage": "conflict-flow",
+      "method": "POST",
+      "url": "/api/publish/candidates/cand-exc-1/publish",
+      "status": 200,
+      "postData": "{\"actor\":\"admin\"}"
+    },
+    {
+      "stage": "conflict-flow",
+      "method": "GET",
+      "url": "/api/publish/state",
+      "status": 200,
+      "postData": null
+    },
+    {
+      "stage": "conflict-flow",
+      "method": "GET",
+      "url": "/api/publish/evidence",
+      "status": 200,
+      "postData": null
+    },
+    {
+      "stage": "conflict-flow",
+      "method": "POST",
+      "url": "/api/publish/templates/tpl-same-exc/check",
+      "status": 200,
+      "postData": "{\"profile\":\"full\",\"actor\":\"admin\"}"
+    },
+    {
+      "stage": "conflict-flow",
+      "method": "POST",
+      "url": "/api/publish/releases/rel-old-success/rollback",
+      "status": 200,
+      "postData": "{\"actor\":\"admin\"}"
+    },
+    {
+      "stage": "conflict-flow",
+      "method": "GET",
+      "url": "/api/publish/state",
+      "status": 200,
+      "postData": null
+    },
+    {
+      "stage": "conflict-flow",
+      "method": "GET",
+      "url": "/api/publish/evidence",
+      "status": 200,
+      "postData": null
+    }
+  ],
+  "downloads": {
+    "old_release": "evidence/downloads/rel-old-success.html",
+    "old_release_sha256": "d7b880a1c2b55ed147e561cac5dda93e1ac473ac756595dd133cd8b5a6a04a62"
+  },
+  "screenshots": [
+    "screenshots/cf1-revoked.png",
+    "screenshots/cf3-partial-approved.png",
+    "screenshots/cf4-frozen.png",
+    "screenshots/cf5-reissued.png",
+    "screenshots/cf8-published.png"
+  ],
+  "page_errors": [],
+  "assertions": [
+    {
+      "name": "CF1 旧审核人权限已撤销",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CF1 旧例外凭据连带 suspended",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CF2 撤销后候选回放 blocked",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CF2 页面策略面板显示 blocked",
+      "ok": true,
+      "detail": "blocked"
+    },
+    {
+      "name": "CF3 生成 exception_independent 部分发布",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CF3 剩余记录归属新审核人林澈且 open",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CF3 可复用基础样本三个",
+      "ok": true,
+      "detail": "[\"smp-em-01\",\"smp-empty-p-02\",\"smp-entity-04\"]"
+    },
+    {
+      "name": "CF4 候选冻结且快照锁定（此前 partial_approved）",
+      "ok": true,
+      "detail": "{\"state\":\"frozen\",\"state_before\":\"partial_approved\",\"sha_locked\":true}"
+    },
+    {
+      "name": "CF5 新审核人重发的凭据 active 且覆盖未知标记",
+      "ok": true,
+      "detail": "[{\"id\":\"grp-new-0010\",\"credential\":\"EXC-S11-0010\",\"scope\":{\"x-harmless-note\":[\"data-kind\",\"title\"]}}]"
+    },
+    {
+      "name": "CF6 解除冻结回到 partial_approved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CF7 全量批准（当前许可覆盖全部元素）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CF8 候选 published 并生成新 release",
+      "ok": true,
+      "detail": "{\"state\":\"published\",\"release_id\":\"rel-new-003\",\"remaining\":[{\"id\":\"rem-exc-1\",\"status\":\"resolved\"}],\"releases\":[{\"id\":\"rel-old-success\",\"kind\":\"full\",\"availability\":\"available\"},{\"id\":\"rel-partial-002\",\"kind\":\"partial\",\"availability\":\"available\"},{\"id\":\"rel-new-003\",\"kind\":\"full\",\"availability\":\"available\"}]}"
+    },
+    {
+      "name": "CF8 剩余记录全部闭合",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CF8 旧成功版 rel-old-success 仍 available",
+      "ok": true,
+      "detail": "[{\"id\":\"rel-old-success\",\"kind\":\"full\",\"availability\":\"available\"},{\"id\":\"rel-partial-002\",\"kind\":\"partial\",\"availability\":\"available\"},{\"id\":\"rel-new-003\",\"kind\":\"full\",\"availability\":\"available\"}]"
+    },
+    {
+      "name": "CF9 旧成功版导出字节等于固定语料（旧成功版继续可用）",
+      "ok": true,
+      "detail": "sha=d7b880a1c2b55ed1"
+    },
+    {
+      "name": "CF9 旧版本回滚生成新候选且旧版本仍 available",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CF10 浏览器页面无未捕获 pageerror",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

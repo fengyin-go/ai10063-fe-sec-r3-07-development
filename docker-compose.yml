@@ -5,6 +5,11 @@ services:
       - "8000:8000"
     environment:
       - APP_ENV=local
+      # S11 证据目录：把宿主机 /workspace/evidence 挂进容器，回归产物与接口/静态
+      # 服务在容器化运行时也能读到同一份证据。
+      - PUBLISH_EVIDENCE_DIR=/srv/evidence
+    volumes:
+      - ./evidence:/srv/evidence
   frontend:
     build: ./frontend
     ports:

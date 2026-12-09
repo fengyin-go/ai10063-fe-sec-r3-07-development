@@ -1,0 +1,17 @@
+{
+  "name": "publish-desk-regression",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "S11 模板发布席：真实浏览器 DOM 策略回归 + API/单元验收",
+  "scripts": {
+    "test": "bash run_all_checks.sh",
+    "check": "bash run_all_checks.sh",
+    "browser": "node run-browser-regression.mjs",
+    "api": "python3 api-workflow-check.py http://127.0.0.1:8000",
+    "units": "python3 test_policy_units.py"
+  },
+  "devDependencies": {
+    "playwright": "1.49.1"
+  }
+}

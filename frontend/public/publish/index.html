@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#166554">
+<title>模板发布席 · 单份例外许可回放</title>
+<link rel="stylesheet" href="./publish.css">
+</head>
+<body>
+<div data-testid="desk-ready" id="desk-ready">ready</div>
+
+<header class="topbar">
+  <div>
+    <h1>模板发布席 · 从浏览器观察到发布批准</h1>
+    <div class="sub">按<b>单份模板绑定的格式许可 + 该模板当前有效例外凭据</b>回放真实 DOM 检查；未被当前许可覆盖的元素一律不得发布。</div>
+  </div>
+  <div class="spacer"></div>
+  <a class="navlink" href="/publish">发布席路由</a>
+  <a class="navlink" href="/desk/index.html">反馈工作台</a>
+  <a class="navlink" href="/">合同审查台</a>
+</header>
+
+<div class="toolbar">
+  <label for="actor-select">当前操作人</label>
+  <select id="actor-select" data-testid="actor-select">
+    <option value="admin">admin · 发布值班员</option>
+    <option value="rev-old">rev-old · 周敬之（旧审核人）</option>
+    <option value="rev-new">rev-new · 林澈（继任审核人）</option>
+  </select>
+  <button class="btn ghost small" id="btn-reset" data-testid="btn-reset" type="button">↺ 重置冲突场景</button>
+  <button class="btn secondary small" id="btn-conflict-demo" data-testid="btn-conflict-demo" type="button">▶ 一键跑完整冲突流程（后端编排）</button>
+  <div class="spacer" style="flex:1"></div>
+  <span class="badge teal" id="scenario-badge" data-testid="scenario-badge">S11 同文双许可冲突现场</span>
+</div>
+
+<output id="toast" data-testid="toast" aria-live="polite"></output>
+
+<main>
+  <div class="grid">
+    <!-- ============ 左：模板管理 ============ -->
+    <section class="card" aria-labelledby="tpl-h">
+      <h2 id="tpl-h">① 模板管理：保存原文 · 重开仍为标记原文 · 导出保真</h2>
+      <p class="hint">固定语料只含：<b>强调 &lt;em&gt;</b>、<b>空段 &lt;p&gt;&lt;/p&gt;</b>、<b>无害未知标记 &lt;x-harmless-note&gt;</b>、<b>实体文本 &amp;amp;/&amp;copy;/&amp;#34;</b>。保存不做任何标签清洗。</p>
+
+      <div class="template-list" id="template-list" data-testid="template-list"></div>
+
+      <h3 id="editor-title">模板编辑器</h3>
+      <textarea id="template-source" data-testid="template-source" spellcheck="false" autocomplete="off"></textarea>
+      <div class="row-actions">
+        <button class="btn" id="btn-save" data-testid="btn-save" type="button">💾 保存原文</button>
+        <button class="btn secondary" id="btn-reopen" data-testid="btn-reopen" type="button">📂 重新打开（从服务端读取）</button>
+        <a class="btn secondary" id="btn-export" data-testid="btn-export" href="#" download>⬇ 导出原文（.html）</a>
+        <button class="btn warn" id="btn-replay" data-testid="btn-replay" type="button">🔍 按本模板许可回放检查</button>
+      </div>
+      <div class="save-status" id="save-status" data-testid="save-status">尚未保存</div>
+
+      <h3>重开后的原文显示（标记以文本形式呈现，不渲染为元素）</h3>
+      <pre class="source-view" id="source-view" data-testid="source-view"></pre>
+      <div class="source-caption">上方为纯文本视图：所有标签与实体都作为原文字符显示；浏览器 DOM 中此处不存在 <code class="cmd">&lt;em&gt;</code> / <code class="cmd">&lt;x-harmless-note&gt;</code> 子元素。</div>
+    </section>
+
+    <!-- ============ 右：策略回放 + 真实 DOM 预览 ============ -->
+    <section class="card" aria-labelledby="policy-h">
+      <h2 id="policy-h">② 策略回放：真实浏览器 DOM 证据</h2>
+      <p class="hint">规则表来自当前模板的许可与有效凭据；切换“规则降级”将停用一切单份例外附加项。</p>
+
+      <div class="row-actions">
+        <label for="rule-profile" style="font-size:12.5px;color:var(--ink-500)">规则档位</label>
+        <select id="rule-profile" data-testid="rule-profile">
+          <option value="full">完整策略（模板许可 + 单份例外凭据）</option>
+          <option value="base_only">规则降级（仅基础元素，停用例外）</option>
+        </select>
+      </div>
+
+      <dl class="kv" id="license-info" data-testid="license-info"></dl>
+      <h3>当前生效的例外凭据</h3>
+      <div id="grants-effective" data-testid="grants-effective"></div>
+
+      <div class="verdict-banner muted" id="preview-verdict" data-testid="preview-verdict">尚未回放</div>
+
+      <h3>浏览器内预览 DOM（策略过滤后的 live DOM）</h3>
+      <div class="preview-dom" id="preview-dom" data-testid="preview-dom"></div>
+
+      <div class="evidence-grid" style="margin-top:12px">
+        <div class="evidence-box">
+          <div class="eb-title">允许元素（真实 DOM 标签）</div>
+          <div id="allowed-elements" data-testid="allowed-elements"><span class="badge gray">—</span></div>
+        </div>
+        <div class="evidence-box">
+          <div class="eb-title">允许属性</div>
+          <div id="allowed-attrs" data-testid="allowed-attrs"><span class="badge gray">—</span></div>
+        </div>
+        <div class="evidence-box" style="grid-column: 1 / -1">
+          <div class="eb-title">未覆盖 / 违规（发布拦截项）</div>
+          <ul class="violation-list" id="violations" data-testid="violations"><li style="color:var(--ink-500);list-style:none;margin-left:-18px">无</li></ul>
+        </div>
+        <div class="evidence-box" style="grid-column: 1 / -1">
+          <div class="eb-title">文字证据：源码原文 vs 浏览器 DOM 解码文本</div>
+          <div class="text-compare">
+            <span class="raw" id="text-raw" data-testid="text-raw"></span>
+            <span class="dom" id="text-dom" data-testid="text-dom"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ 冲突流程 ============ -->
+  <section class="card" aria-labelledby="conflict-h">
+    <h2 id="conflict-h">③ 同文双许可冲突：撤销旧审核人 → 冻结 / 部分批准 → 继任重发 → 批准发布</h2>
+    <p class="hint">两份正文逐字相同的模板许可不同；例外凭据由旧审核人保管。候选 C-EXC-1 尚待切换时撤销其权限，新审核人林澈正在重发例外。可冻结候选等待确认，也可先批准完全不依赖例外的部分；剩余记录负责人与可复用真实样本如下。</p>
+
+    <div class="flow-steps" id="flow-steps" data-testid="flow-steps">
+      <span class="flow-step" data-step="seed">同文双许可建档</span>
+      <span class="flow-step" data-step="revoke">撤销旧审核人权限</span>
+      <span class="flow-step" data-step="blocked">回放拦截未知标记</span>
+      <span class="flow-step" data-step="partial">先批准例外无关部分</span>
+      <span class="flow-step" data-step="freeze">冻结剩余候选</span>
+      <span class="flow-step" data-step="reissue">新审核人重发例外</span>
+      <span class="flow-step" data-step="publish">批准并发布</span>
+    </div>
+
+    <div class="grid">
+      <div>
+        <h3>审核人与例外凭据</h3>
+        <div class="two-col-list" id="reviewer-list" data-testid="reviewer-list"></div>
+        <h3>例外凭据台账</h3>
+        <div id="grant-list" data-testid="grant-list"></div>
+        <div class="row-actions" style="margin-top:10px">
+          <button class="btn danger" id="btn-revoke-old" data-testid="btn-revoke-old" type="button">🚫 撤销旧审核人（rev-old）权限</button>
+          <button class="btn warn" id="btn-approve-draft" data-testid="btn-approve-draft" type="button">✍ 签发新审核人重发草稿</button>
+          <button class="btn" id="btn-reissue-new" data-testid="btn-reissue-new" type="button">🔁 新审核人重发例外（rev-new）</button>
+        </div>
+      </div>
+
+      <div>
+        <h3>候选发布 C-EXC-1</h3>
+        <div class="entity-card" id="candidate-card" data-testid="candidate-card">
+          <div class="ec-head">
+            <div class="ec-name" id="candidate-title">候选发布</div>
+            <span class="badge amber" id="candidate-state" data-testid="candidate-state">—</span>
+          </div>
+          <div class="ec-meta" id="candidate-meta"></div>
+          <div class="ec-actions">
+            <button class="btn secondary small" id="btn-cand-check" data-testid="btn-cand-check" type="button">回放检查</button>
+            <button class="btn ghost small" id="btn-freeze" data-testid="btn-freeze" type="button">❄ 冻结候选</button>
+            <button class="btn ghost small" id="btn-resume" data-testid="btn-resume" type="button">解除冻结</button>
+            <button class="btn secondary small" id="btn-partial-approve" data-testid="btn-partial-approve" type="button">✅ 先批准例外无关部分</button>
+            <button class="btn small" id="btn-approve-full" data-testid="btn-approve-full" type="button">批准全量</button>
+            <button class="btn small" id="btn-publish" data-testid="btn-publish" type="button">🚀 发布</button>
+          </div>
+        </div>
+
+        <h3>剩余记录（谁负责未被当前许可覆盖的部分）</h3>
+        <div id="remaining-records" data-testid="remaining-records"></div>
+
+        <h3>仍可复用的真实浏览器样本</h3>
+        <div id="reusable-samples" data-testid="reusable-samples"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 版本 / 时间线 / 证据 ============ -->
+  <div class="grid">
+    <section class="card">
+      <h2>④ 发布版本（旧成功版继续可用）</h2>
+      <p class="hint">所有发布版本不可变保留；旧成功版可查看、导出、回滚，任何时候都不会因新候选冲突被删除或停用。</p>
+      <div id="release-list" data-testid="release-list"></div>
+    </section>
+
+    <section class="card">
+      <h2>⑤ 操作时间线与证据包</h2>
+      <h3>状态流转时间线</h3>
+      <ul class="timeline" id="timeline" data-testid="timeline"></ul>
+      <h3>三阶段证据（初次预览 / 保存重开 / 规则降级 + 冲突流程）</h3>
+      <div id="evidence-list" data-testid="evidence-list"></div>
+    </section>
+  </div>
+
+  <p class="footer-note">
+    浏览器 DOM 策略回归：<code class="cmd">cd /workspace/regression &amp;&amp; npm run browser</code>（Playwright + 真实 Chromium，自动起/连前后端并写出 <code class="cmd">/workspace/evidence/*.json</code> 与截图）<br>
+    API 流程校验：<code class="cmd">cd /workspace/regression &amp;&amp; npm run api</code>　·　一键全量检查：<code class="cmd">bash /workspace/regression/run_all_checks.sh</code>
+  </p>
+</main>
+
+<script src="./policy.js"></script>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
